@@ -1,22 +1,25 @@
 name: Publish
 
 # Pushing a version tag (v0.2.1) packs the library and publishes it to nuget.org through
-# Trusted Publishing: a short-lived key from GitHub's OIDC token, no stored API key.
+# Trusted Publishing (a short-lived key from GitHub's OIDC token), and to GitHub Packages.
+# Run by hand, it publishes the project's own version; versions already published are skipped.
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: read
   id-token: write
+  packages: write
 
 jobs:
   publish:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
 
@@ -24,7 +27,10 @@ jobs:
         run: dotnet test -c Release
 
       - name: Pack
-        run: dotnet pack src/VirtualFileDataObject -c Release -o artifacts -p:Version=${GITHUB_REF_NAME#v}
+        run: |
+          version=()
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then version=(-p:Version=${GITHUB_REF_NAME#v}); fi
+          dotnet pack src/VirtualFileDataObject -c Release -o artifacts "${version[@]}"
         shell: bash
 
       - name: NuGet login
@@ -33,6 +39,10 @@ jobs:
         with:
           user: ${{ vars.NUGET_USER }}
 
-      - name: Push
+      - name: Push to nuget.org
         run: dotnet nuget push artifacts/*.nupkg --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
+        shell: bash
+
+      - name: Push to GitHub Packages
+        run: dotnet nuget push artifacts/*.nupkg --api-key ${{ secrets.GITHUB_TOKEN }} --source https://nuget.pkg.github.com/${{ github.repository_owner }}/index.json --skip-duplicate
         shell: bash
