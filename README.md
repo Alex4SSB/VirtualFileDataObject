@@ -1,14 +1,28 @@
 # VirtualFileDataObject
 
+[![NuGet](https://img.shields.io/nuget/v/VFDO)](https://www.nuget.org/packages/VFDO)
+[![Downloads](https://img.shields.io/nuget/dt/VFDO)](https://www.nuget.org/packages/VFDO)
+
 Drag files that don't exist on disk from a WPF app to File Explorer (or any shell drop target), or put them on the clipboard for Paste. Each file's content is produced only when the target reads it, so it can come from memory, a network or a device.
 
 Based on David Anson's [VirtualFileDataObject sample](https://dlaa.me/blog/post/9913083) (MIT), extended in [ADB Explorer](https://github.com/Alex4SSB/ADB-Explorer).
 
 ## Install
 
+Get it from [nuget.org](https://www.nuget.org/packages/VFDO), as the package **VFDO**:
+
 ```
 dotnet add package VFDO
 ```
+
+or in the project file:
+
+```xml
+<PackageReference Include="VFDO" Version="0.2.1" />
+```
+
+The package ID is VFDO; the assembly and namespace are `VirtualFileDataObject` and `VirtualFiles`.
+The package's copy on GitHub Packages is only a mirror, which needs a GitHub sign-in to restore.
 
 ## Features
 
