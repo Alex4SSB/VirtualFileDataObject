@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VirtualFileDataObject/VirtualFileDataObject.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/VirtualFileDataObject.Sample/VirtualFileDataObject.Sample.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VirtualFileDataObject.Tests/VirtualFileDataObject.Tests.csproj" />
+  </Folder>
+</Solution>

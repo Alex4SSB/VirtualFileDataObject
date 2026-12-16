@@ -1,0 +1,19 @@
+<Window x:Class="VirtualFiles.Sample.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="VirtualFileDataObject sample" Width="560" Height="420">
+    <DockPanel Margin="12">
+        <TextBlock DockPanel.Dock="Top" TextWrapping="Wrap" Margin="0,0,0,8"
+                   Text="These files exist only in memory. Drag them to a File Explorer window or the desktop, or copy them and paste there. Their content is created when the target reads it." />
+
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,8,0,0">
+            <Button Content="Copy" Padding="12,4" Click="Copy_Click" />
+            <Button Content="Cut" Padding="12,4" Margin="8,0,0,0" Click="Cut_Click" />
+            <TextBlock x:Name="Status" VerticalAlignment="Center" Margin="12,0,0,0" />
+        </StackPanel>
+
+        <ListBox x:Name="Files" SelectionMode="Extended" DisplayMemberPath="Name"
+                 PreviewMouseLeftButtonDown="Files_PreviewMouseLeftButtonDown"
+                 PreviewMouseMove="Files_PreviewMouseMove" />
+    </DockPanel>
+</Window>
