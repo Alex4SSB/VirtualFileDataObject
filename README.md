@@ -4,6 +4,12 @@ Drag files that don't exist on disk from a WPF app to File Explorer (or any shel
 
 Based on David Anson's [VirtualFileDataObject sample](https://dlaa.me/blog/post/9913083) (MIT), extended in [ADB Explorer](https://github.com/Alex4SSB/ADB-Explorer).
 
+## Install
+
+```
+dotnet add package VFDO
+```
+
 ## Features
 
 - `CFSTR_FILEDESCRIPTORW` / `CFSTR_FILECONTENTS`, with folders, sizes over 4 GiB and change times

@@ -9,7 +9,7 @@
     <RootNamespace>VirtualFiles</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
 
-    <PackageId>VirtualFileDataObject</PackageId>
+    <PackageId>VFDO</PackageId>
     <Version>0.2.1</Version>
     <Authors>alexSSB</Authors>
     <Description>Drag and drop or copy virtual files (content supplied on demand by streams) from a WPF app to File Explorer and other shell targets. Based on David Anson's VirtualFileDataObject sample (MIT).</Description>
