@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directories:
+      - "/src/VirtualFileDataObject"
+      - "/tests/VirtualFileDataObject.Tests"
+      - "/samples/VirtualFileDataObject.Sample"
+    schedule:
+      interval: weekly
+    # Package versions are minimums for consumers: only majors may need a new floor.
+    # Vulnerabilities are still reported through Dependabot alerts.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-minor", "version-update:semver-patch"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: monthly
