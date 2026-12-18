@@ -16,6 +16,7 @@
     <PackageTags>wpf;drag-drop;clipboard;shell;virtual-files;IDataObject;FileContents</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/Alex4SSB/VirtualFileDataObject</PackageProjectUrl>
     <RepositoryUrl>https://github.com/Alex4SSB/VirtualFileDataObject</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
